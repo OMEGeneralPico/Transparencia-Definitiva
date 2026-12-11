@@ -61,28 +61,32 @@
             #main { padding-left: 0; }
         }
 
-        /* TABS & SCROLLBAR PERSONALIZADO */
+        /* Pestañas compactas, con todos los nombres visibles */
         .tabs { 
             background: #4a148c !important; 
             margin: 0 !important; 
             width: 100% !important;
             border-radius: 0 !important;
-            height: 48px !important;
+            display: flex;
+            height: auto !important;
+            min-height: 48px;
+            overflow: hidden;
+            white-space: normal;
         }
-        
-        /* Estilo de la barra de scroll */
-        .tabs::-webkit-scrollbar { 
-            height: 6px; /* Un poquito más gruesa para que se vea el diseño */
+        .tabs .tab {
+            flex: 1 1 0;
+            min-width: 0;
+            height: auto;
+            line-height: normal;
+            white-space: normal;
         }
-        .tabs::-webkit-scrollbar-track { 
-            background: rgba(255, 255, 255, 0.15); /* Fondo blanco translúcido visible */
+        .tabs .tab a {
+            display: flex; align-items: center; justify-content: center;
+            min-height: 48px; height: 100%; padding: 8px 6px;
+            font-size: clamp(10px, 0.75vw, 12px); line-height: 1.3;
+            white-space: normal; overflow-wrap: anywhere; text-wrap: balance;
+            color: rgba(255,255,255,0.7) !important;
         }
-        .tabs::-webkit-scrollbar-thumb { 
-            background: #3A84B0; /* Barra blanca sólida */
-            border-radius: 10px;
-        }
-
-        .tabs .tab a { color: rgba(255,255,255,0.7) !important; }
         .tabs .tab a.active { background: rgba(255,255,255,0.2) !important; color: white !important; }
         .tabs .indicator { background-color: white !important; }
 
@@ -91,16 +95,39 @@
         .bento-grid { display: grid; grid-template-columns: 1fr; gap: 15px; }
         @media (min-width: 601px) {
             .bento-grid { grid-template-columns: 1fr 1fr; }
-            #progress-card { grid-column: span 2; }
         }
 
         .bento-item { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
-        #grafico-card { min-height: 320px; }
+        #contenido-graficos { align-items: stretch; }
+        #funcionarios-card { min-height: 340px; overflow-wrap: anywhere; }
+        #radiales-card { grid-column: 1 / -1; }
+        .gastos-heading { margin: 0 0 12px; font-size: 17px; font-weight: 600; }
+        .gastos-nota { margin: 0 0 20px; color: #666; font-size: 13px; }
+        #radiales-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 24px; }
+        .gasto-radial { text-align: center; min-width: 0; }
+        .radial-ring {
+            width: 144px; height: 144px; margin: 0 auto 12px; border-radius: 50%;
+            background: conic-gradient(#3B9C80 var(--porcentaje), #e0e0e0 0);
+            display: grid; place-items: center;
+        }
+        .radial-center {
+            width: 132px; height: 132px; border-radius: 50%; background: white;
+            display: grid; place-items: center; font-size: 27px; font-weight: 700; color: #333;
+        }
+        .radial-label { margin: 0 0 6px; font-size: 14px; font-weight: 600; }
+        .radial-monto { font-size: 13px; }
+        @media (min-width: 993px) {
+            #contenido-graficos { grid-template-columns: minmax(280px, 340px) minmax(0, 1fr); }
+        }
+        @media (max-width: 992px) {
+            #contenido-graficos { grid-template-columns: 1fr; }
+            #funcionarios-card { width: 100%; max-width: 340px; min-height: 0; aspect-ratio: 1; }
+        }
 
         /* PROGRESS BARS */
         .progress-title { font-size: 13px; margin-bottom: 5px; font-weight: 500; }
         .progress { height: 16px; background-color: #e0e0e0; border-radius: 8px; margin-bottom: 12px; }
-        .progress .determinate { border-radius: 8px; background-color: #4a148c !important; }
+        .progress .determinate { border-radius: 8px; background-color: #3B9C80; }
 
         #logo-final { text-align: center; padding: 20px; margin-top: 30px; }
 
@@ -164,19 +191,15 @@
                     <div class="bento-item" id="funcionarios-card">
                         <div id="func-list">Seleccione una secretaría en el menú.</div>
                     </div>
-                    <div class="bento-item" id="grafico-card">
-                        <canvas id="chart-actual"></canvas>
-                    </div>
                     <div class="bento-item" id="progress-card">
-                        <div id="progress-container">
-                            <div><div class="progress-title">1 - Gastos en Personal</div><div class="progress"><div class="determinate"></div></div></div>
-                            <div><div class="progress-title">2 - Bienes de Consumo</div><div class="progress"><div class="determinate"></div></div></div>
-                            <div><div class="progress-title">3 - Servicios No Personales</div><div class="progress"><div class="determinate"></div></div></div>
-                            <div><div class="progress-title">4 - Transferencias Sociales</div><div class="progress"><div class="determinate"></div></div></div>
-                            <div><div class="progress-title">5 - Bienes de Capital</div><div class="progress"><div class="determinate"></div></div></div>
-                            <div><div class="progress-title">6 - Trabajo Público</div><div class="progress"><div class="determinate"></div></div></div>
-                            <div><div class="progress-title">7 - Créditos</div><div class="progress"><div class="determinate"></div></div></div>
-                        </div>
+                        <h2 class="gastos-heading">Gasto ejecutado por rubro</h2>
+                        <p class="gastos-nota" id="ejecutado-total"></p>
+                        <div id="progress-container"></div>
+                    </div>
+                    <div class="bento-item" id="radiales-card">
+                        <h2 class="gastos-heading">Distribución del gasto ejecutado</h2>
+                        <p class="gastos-nota">Porcentaje de cada rubro sobre el total ejecutado de la unidad en los semestres disponibles del año seleccionado.</p>
+                        <div id="radiales-container"></div>
                     </div>
                 </div>
                 <div class="bento-grid" id="ingresos-grid" style="display: none;"></div>
@@ -199,13 +222,14 @@
     
             let dataGlobal = null;
             let YEAR_SELECTED = null;
-            let chartInstance = null;
             let ingresosData = null;
     
             const Z_MAPPING = { "1": 0, "2": 1, "3": 2, "4": 3, "5": 4, "6": 5, "7": 6 };
     
-            const PROGRESS_TITLES = Array.from(document.querySelectorAll('#progress-container .progress-title'))
-                .map(t => t.innerText.split('—')[0].trim());
+            const PROGRESS_TITLES = [
+                'Gastos en Personal', 'Bienes de Consumo', 'Servicios No Personales',
+                'Transferencias Sociales', 'Bienes de Capital', 'Trabajo Público', 'Créditos'
+            ];
 
             function obtenerAnioURL() {
                 const params = new URLSearchParams(window.location.search);
@@ -273,11 +297,29 @@
                         cargarSemestresSidebar();
                         if (document.getElementById("ingresos-grid").style.display !== "none") {
                             mostrarIngresos();
+                        } else {
+                            limpiarSeleccionUnidad();
                         }
                         M.Modal.getInstance(document.getElementById("modal-anios")).close();
                     };
                     lista.appendChild(a);
                 });
+            }
+
+            function limpiarSeleccionUnidad() {
+                const tabs = document.getElementById("direcciones-tabs");
+                const tabsInstance = M.Tabs.getInstance(tabs);
+                if (tabsInstance) tabsInstance.destroy();
+                tabs.innerHTML = "";
+                const select = document.getElementById("direcciones-select");
+                select.innerHTML = "";
+                select.onchange = null;
+                document.getElementById("contenido-graficos").style.display = "none";
+                document.getElementById("mensaje-inicial").style.display = "block";
+                document.getElementById("func-list").textContent = "Seleccione una secretaría en el menú.";
+                document.getElementById("progress-container").innerHTML = "";
+                document.getElementById("radiales-container").innerHTML = "";
+                document.getElementById("ejecutado-total").textContent = "";
             }
     
             function cargarSemestresSidebar() {
@@ -406,104 +448,46 @@
                     funcBox.innerHTML += `<p>${cargo}: <b>${nombre}</b></p>`;
                 });
     
-                const montosPorZ = new Array(7).fill(0).map(() => ({ primer: 0, segundo: 0, presupuesto: 0 }));
-    
-                Object.keys(dir.datosSemestres).forEach(sem => {
-                    const semData = dir.datosSemestres[sem];
-                    if (!semData.gastos) return;
-                    semData.gastos.forEach(g => {
-                        const presup = (g.presupuestado || 0) + (g.reestructura || 0);
-                        const comprom = g.comprometido || 0;
+                const montosPorZ = new Array(7).fill(0);
+                Object.entries(dir.datosSemestres).forEach(([sem, semData]) => {
+                    if (sem !== "primer_semestre" && sem !== "segundo_semestre") return;
+                    (semData.gastos || []).forEach(g => {
                         const idx = Z_MAPPING[String(g.codigoZ).replace("Z=", "")];
-                        if (idx === undefined) return;
-                        
-                        if (sem === "primer_semestre") {
-                            montosPorZ[idx].primer += comprom;
-                            if (!montosPorZ[idx].presupuesto) montosPorZ[idx].presupuesto = presup;
-                        } else if (sem === "segundo_semestre") {
-                            montosPorZ[idx].segundo += comprom;
-                            montosPorZ[idx].presupuesto = presup;
-                        }
+                        if (idx !== undefined) montosPorZ[idx] += Number(g.comprometido) || 0;
                     });
                 });
-    
-                const compromPrimerSem = montosPorZ.reduce((a, z) => a + z.primer, 0);
-                const compromSegundoSem = montosPorZ.reduce((a, z) => a + z.segundo, 0);
-                const presupTotal = montosPorZ.reduce((a, z) => a + z.presupuesto, 0);
-    
-                const canvas = document.getElementById("chart-actual");
-                if (!canvas) return;
-                const ctx = canvas.getContext("2d");
-                if (chartInstance) chartInstance.destroy();
-    
-                chartInstance = new Chart(ctx, {
-                    type: 'bar',
-                    data: {
-                        labels: ['Presupuestado', 'Ejecutado'],
-                        datasets: [
-                            { 
-                                label: 'Presupuesto Anual', 
-                                data: [presupTotal, 0], // Solo aparece en la primera barra
-                                backgroundColor: '#3A84B0' 
-                            },
-                            { 
-                                label: '1° Semestre', 
-                                data: [0, compromPrimerSem], // Solo aparece en la segunda barra
-                                backgroundColor: '#3B9C80' 
-                            },
-                            { 
-                                label: '2° Semestre', 
-                                data: [0, compromSegundoSem], // Se apila sobre el 1° semestre en la segunda barra
-                                backgroundColor: '#C05F72' 
-                            }
-                        ]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: {
-                            legend: { position: 'bottom' },
-                            tooltip: {
-                                callbacks: {
-                                    label: function(context) {
-                                        let label = context.dataset.label || '';
-                                        if (label) {
-                                            label += ': ';
-                                        }
-                                        return label + '$' + context.parsed.y.toLocaleString("es-AR");
-                                    }
-                                }
-                            }
-                        },
-                        scales: { 
-                            x: { stacked: true }, 
-                            y: { 
-                                stacked: true,
-                                ticks: { callback: v => "$" + v.toLocaleString("es-AR") }
-                            } 
-                        }
-                    }
+                const totalEjecutado = montosPorZ.reduce((total, monto) => total + monto, 0);
+                const numero = monto => monto.toLocaleString("es-AR", {
+                    minimumFractionDigits: 2, maximumFractionDigits: 2
                 });
-    
-                const bars = document.querySelectorAll('#progress-container .progress');
-                const titles = document.querySelectorAll('#progress-container .progress-title');
-    
-                bars.forEach((bar, i) => {
-                    const total = montosPorZ[i].primer + montosPorZ[i].segundo;
-                    const presupuestoZ = montosPorZ[i].presupuesto;
-                    const pctPrimer = presupuestoZ ? (montosPorZ[i].primer / presupuestoZ) * 100 : 0;
-                    const pctSegundo = presupuestoZ ? (montosPorZ[i].segundo / presupuestoZ) * 100 : 0;
-                    const pctTotal = pctPrimer + pctSegundo;
-                    const pctPrimerSobreEjecutado = total ? (montosPorZ[i].primer / total) * 100 : 0;
-    
-                    bar.innerHTML = `
-                    <div class="determinate" style="width:${Math.min(pctTotal, 100)}%; background:linear-gradient(90deg, #3B9C80 ${pctPrimerSobreEjecutado}%, #C05F72 ${pctPrimerSobreEjecutado}%);"
-                    title="1° Semestre: $${montosPorZ[i].primer.toLocaleString("es-AR")} | 2° Semestre: $${montosPorZ[i].segundo.toLocaleString("es-AR")}">
-                    </div>`;
-                    titles[i].innerHTML = `${PROGRESS_TITLES[i]} — <span class="currency-format">${total.toLocaleString("es-AR")}</span>`;
-                });
+                const rubros = montosPorZ.map((monto, idx) => ({
+                    monto, nombre: PROGRESS_TITLES[idx], codigo: idx + 1,
+                    porcentaje: totalEjecutado > 0 ? monto / totalEjecutado * 100 : 0
+                })).filter(rubro => rubro.monto > 0);
+                document.getElementById("ejecutado-total").textContent =
+                    `Total ejecutado: $${numero(totalEjecutado)}`;
+                document.getElementById("progress-container").innerHTML = rubros.length
+                    ? rubros.map(rubro => `
+                        <div>
+                            <div class="progress-title">${rubro.codigo} - ${rubro.nombre} — <span class="currency-format">${numero(rubro.monto)}</span></div>
+                            <div class="progress" role="img" aria-label="${rubro.nombre}: $${numero(rubro.monto)}, ${numero(rubro.porcentaje)}% del total ejecutado">
+                                <div class="determinate" style="width:${rubro.porcentaje}%"></div>
+                            </div>
+                        </div>`).join('')
+                    : '<p class="gastos-nota">Sin ejecución registrada para esta unidad.</p>';
+                document.getElementById("radiales-container").innerHTML = rubros.length
+                    ? rubros.map(rubro => `
+                        <div class="gasto-radial">
+                            <div class="radial-ring" style="--porcentaje:${rubro.porcentaje}%" role="img" aria-label="${rubro.nombre}: ${numero(rubro.porcentaje)}% del total ejecutado">
+                                <div class="radial-center" aria-hidden="true">${numero(rubro.porcentaje)}%</div>
+                            </div>
+                            <p class="radial-label">${rubro.nombre}</p>
+                            <span class="currency-format radial-monto">${numero(rubro.monto)}</span>
+                        </div>`).join('')
+                    : '<p class="gastos-nota">Sin ejecución registrada para esta unidad.</p>';
             }
     
+
             function mostrarIngresos() {
                 const grid = document.getElementById("ingresos-grid");
                 if (!grid || !ingresosData) return;
