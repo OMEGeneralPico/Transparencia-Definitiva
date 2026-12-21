@@ -437,7 +437,7 @@
                     funcBox.innerHTML += `<p>${cargo}: <b>${nombre}</b></p>`;
                 });
     
-                const montosPorZ = new Array(7).fill(0).map(() => ({ primer: 0, segundo: 0, presupuesto: 0 }));
+                const montosPorZ = new Array(7).fill(0).map(() => ({ primer: 0, segundo: 0, presupuesto: 0, presupuestoBase: null, reestructuraSegundo: 0 }));
     
                 Object.keys(dir.datosSemestres).forEach(sem => {
                     const semData = dir.datosSemestres[sem];
@@ -450,9 +450,12 @@
                         
                         if (sem === "primer_semestre") {
                             montosPorZ[idx].primer += comprom;
+                            if (montosPorZ[idx].presupuestoBase === null) montosPorZ[idx].presupuestoBase = g.presupuestado || 0;
                             if (!montosPorZ[idx].presupuesto) montosPorZ[idx].presupuesto = presup;
                         } else if (sem === "segundo_semestre") {
                             montosPorZ[idx].segundo += comprom;
+                            montosPorZ[idx].presupuestoBase = g.presupuestado || 0;
+                            montosPorZ[idx].reestructuraSegundo += g.reestructura || 0;
                             montosPorZ[idx].presupuesto = presup;
                         }
                     });
@@ -520,15 +523,17 @@
                 const titles = document.querySelectorAll('#progress-container .progress-title');
     
                 bars.forEach((bar, i) => {
-                    const total = montosPorZ[i].primer + montosPorZ[i].segundo;
-                    const presupuestoZ = montosPorZ[i].presupuesto;
-                    const pctPrimer = presupuestoZ ? (montosPorZ[i].primer / presupuestoZ) * 100 : 0;
-                    const pctSegundo = presupuestoZ ? (montosPorZ[i].segundo / presupuestoZ) * 100 : 0;
+                    const montos = montosPorZ[i];
+                    const total = montos.primer + montos.segundo;
+                    const recorteNetoSegundo = -montos.reestructuraSegundo;
+                    const presupuestoAjustado = montos.presupuestoBase - recorteNetoSegundo;
+                    const pctPrimer = presupuestoAjustado > 0 ? (montos.primer / presupuestoAjustado) * 100 : 0;
+                    const pctSegundo = presupuestoAjustado > 0 ? (montos.segundo / presupuestoAjustado) * 100 : 0;
                     const pctTotal = pctPrimer + pctSegundo;
-                    const pctPrimerSobreEjecutado = total ? (montosPorZ[i].primer / total) * 100 : 0;
+                    const pctPrimerSobreTotal = pctTotal ? (pctPrimer / pctTotal) * 100 : 0;
     
                     bar.innerHTML = `
-                    <div class="determinate" style="width:${Math.min(pctTotal, 100)}%; background:linear-gradient(90deg, #3B9C80 ${pctPrimerSobreEjecutado}%, #C05F72 ${pctPrimerSobreEjecutado}%);"
+                    <div class="determinate" style="width:${Math.min(pctTotal, 100)}%; background:linear-gradient(90deg, #3B9C80 ${pctPrimerSobreTotal}%, #C05F72 ${pctPrimerSobreTotal}%);"
                     title="1° Semestre: $${montosPorZ[i].primer.toLocaleString("es-AR")} | 2° Semestre: $${montosPorZ[i].segundo.toLocaleString("es-AR")}">
                     </div>`;
                     titles[i].innerHTML = `${PROGRESS_TITLES[i]} — <span class="currency-format">${total.toLocaleString("es-AR")}</span>`;

@@ -93,6 +93,13 @@
                                     "presupuestado": 93700000,
                                     "reestructura": 0,
                                     "comprometido": 42813886.410000004
+                                },
+                                {
+                                    "tipo_gasto": "Bienes de capital",
+                                    "codigoZ": "5",
+                                    "presupuestado": 76614078,
+                                    "reestructura": -19423077.32,
+                                    "comprometido": 0
                                 }
                             ]
                         },
@@ -2299,6 +2306,13 @@
                                     "presupuestado": 0,
                                     "reestructura": 3085409,
                                     "comprometido": 43669.6
+                                },
+                                {
+                                    "tipo_gasto": "Bienes de consumo",
+                                    "codigoZ": "2",
+                                    "presupuestado": 8260000,
+                                    "reestructura": -8000000,
+                                    "comprometido": 0
                                 }
                             ]
                         }
@@ -2475,6 +2489,13 @@
                                     "presupuestado": 0,
                                     "reestructura": 9415482.489999998,
                                     "comprometido": 1889195.8199999998
+                                },
+                                {
+                                    "tipo_gasto": "Transferencias sociales",
+                                    "codigoZ": "4",
+                                    "presupuestado": 0,
+                                    "reestructura": 885000,
+                                    "comprometido": 0
                                 }
                             ]
                         },
@@ -2521,6 +2542,13 @@
                                     "presupuestado": 0,
                                     "reestructura": 235192599.63,
                                     "comprometido": 21404794.37
+                                },
+                                {
+                                    "tipo_gasto": "Bienes de capital",
+                                    "codigoZ": "5",
+                                    "presupuestado": 0,
+                                    "reestructura": 447999,
+                                    "comprometido": 0
                                 }
                             ]
                         },
@@ -2560,6 +2588,13 @@
                                     "presupuestado": 30000000,
                                     "reestructura": -29250000,
                                     "comprometido": 250000
+                                },
+                                {
+                                    "tipo_gasto": "Bienes de capital",
+                                    "codigoZ": "5",
+                                    "presupuestado": 0,
+                                    "reestructura": 2411819.01,
+                                    "comprometido": 0
                                 }
                             ]
                         },
@@ -2590,6 +2625,13 @@
                                     "presupuestado": 23135818,
                                     "reestructura": 16584330,
                                     "comprometido": 23517478.74
+                                },
+                                {
+                                    "tipo_gasto": "Bienes de capital",
+                                    "codigoZ": "5",
+                                    "presupuestado": 0,
+                                    "reestructura": 622381.44,
+                                    "comprometido": 0
                                 }
                             ]
                         },
@@ -2727,6 +2769,13 @@
                                     "presupuestado": 1300000,
                                     "reestructura": 1588462.6,
                                     "comprometido": 1573578.27
+                                },
+                                {
+                                    "tipo_gasto": "Bienes de capital",
+                                    "codigoZ": "5",
+                                    "presupuestado": 40047000,
+                                    "reestructura": -24306976.97,
+                                    "comprometido": 0
                                 }
                             ]
                         },
@@ -2883,6 +2932,13 @@
                                     "presupuestado": 26320000,
                                     "reestructura": 4116000,
                                     "comprometido": 18078000
+                                },
+                                {
+                                    "tipo_gasto": "Bienes de capital",
+                                    "codigoZ": "5",
+                                    "presupuestado": 0,
+                                    "reestructura": 14700,
+                                    "comprometido": 0
                                 }
                             ]
                         },
@@ -3442,6 +3498,13 @@
                                     "presupuestado": 0,
                                     "reestructura": 7047083.199999998,
                                     "comprometido": 930248.58
+                                },
+                                {
+                                    "tipo_gasto": "Transferencias sociales",
+                                    "codigoZ": "4",
+                                    "presupuestado": 0,
+                                    "reestructura": 111300,
+                                    "comprometido": 0
                                 }
                             ]
                         },
@@ -3776,6 +3839,13 @@
                                     "presupuestado": 153600000,
                                     "reestructura": 83957370,
                                     "comprometido": 186862234.03
+                                },
+                                {
+                                    "tipo_gasto": "Bienes de capital",
+                                    "codigoZ": "5",
+                                    "presupuestado": 160000000,
+                                    "reestructura": -61910435.879999995,
+                                    "comprometido": 0
                                 }
                             ]
                         },
